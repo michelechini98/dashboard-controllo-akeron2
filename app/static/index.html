@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Akeron PM Control Center</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">PM Control Center</p>
+        <h1>Akeron delivery cockpit</h1>
+      </div>
+      <div class="header-actions">
+        <div class="sync-state">
+          <span id="syncDot"></span>
+          <span id="loadedAt">Caricamento dati...</span>
+        </div>
+        <button id="reloadButton" type="button" title="Ricarica CSV">Aggiorna dati</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="kpi-grid" id="kpiGrid"></section>
+
+      <section class="toolbar">
+        <div class="tabs" role="tablist">
+          <button class="tab" data-view="overview">Overview</button>
+          <button class="tab active" data-view="resources">Risorse</button>
+          <button class="tab" data-view="projects">Commesse</button>
+          <button class="tab" data-view="gantt">Gantt</button>
+        </div>
+        <label class="search-box">
+          <span>Cerca</span>
+          <input id="searchInput" type="search" placeholder="Risorsa, cliente, commessa..." />
+        </label>
+      </section>
+
+      <section id="overviewView" class="view">
+        <div class="panel wide">
+          <div class="panel-heading">
+            <h2>Andamento operativo</h2>
+            <span>Ore, capacità e ricavi per mese</span>
+          </div>
+          <div id="monthlyChart" class="chart"></div>
+        </div>
+        <div class="split-grid">
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Carico residuo per risorsa</h2>
+              <span>prime 12 risorse</span>
+            </div>
+            <div id="resourceLoadChart" class="bar-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-heading">
+              <h2>Commesse da presidiare</h2>
+              <span>residuo e burn rate</span>
+            </div>
+            <div id="projectWatchList" class="watch-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="resourcesView" class="view active">
+        <div class="resource-workbench">
+          <aside class="resource-sidebar">
+            <div class="resource-controls">
+              <select id="areaFilter" title="Filtra area">
+                <option value="">Tutte le aree</option>
+              </select>
+              <select id="activeFilter" title="Filtra stato">
+                <option value="active">Solo attive</option>
+                <option value="all">Tutte</option>
+              </select>
+            </div>
+            <div id="resourceList" class="resource-list"></div>
+          </aside>
+
+          <section class="resource-detail">
+            <div class="resource-profile">
+              <div>
+                <p class="eyebrow">Panoramica risorsa</p>
+                <h2 id="selectedResourceName">Seleziona una risorsa</h2>
+                <span id="selectedResourceMeta" class="muted"></span>
+              </div>
+              <div id="selectedResourceKpis" class="mini-kpis"></div>
+            </div>
+
+            <div class="panel flat">
+              <div class="panel-heading">
+                <h2>Storico 12 mesi</h2>
+                <span>capacità, lavorato, cliente e actual commessa</span>
+              </div>
+              <div id="resourceMonthChart" class="resource-month-chart"></div>
+            </div>
+
+            <div class="resource-bottom-grid">
+              <div class="panel flat">
+                <div class="panel-heading">
+                  <h2>Progetti della risorsa</h2>
+                  <span>ultimi 12 mesi + residuo</span>
+                </div>
+                <div class="table-shell embedded">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Commessa</th>
+                        <th>Cliente</th>
+                        <th>Actual 12m</th>
+                        <th>Residuo</th>
+                        <th>Ultima ora</th>
+                      </tr>
+                    </thead>
+                    <tbody id="resourceProjectTable"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="panel flat">
+                <div class="panel-heading">
+                  <h2>Fasi da presidiare</h2>
+                  <span>aperte, residue o fuori budget</span>
+                </div>
+                <div id="resourcePhaseList" class="phase-list"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section id="projectsView" class="view">
+        <div class="table-shell">
+          <table>
+            <thead>
+              <tr>
+                <th>Commessa</th>
+                <th>Cliente</th>
+                <th>PM</th>
+                <th>Stato</th>
+                <th>Ore actual</th>
+                <th>Residuo</th>
+                <th>Ricavi</th>
+                <th>Margine lordo</th>
+              </tr>
+            </thead>
+            <tbody id="projectTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ganttView" class="view">
+        <div class="gantt-shell">
+          <div class="gantt-head">
+            <div>Fase</div>
+            <div>Timeline</div>
+          </div>
+          <div id="ganttRows"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
